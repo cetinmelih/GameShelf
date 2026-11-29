@@ -689,7 +689,7 @@
       if (!el.hasAttribute(attr)) return;
       const val = el.getAttribute(attr).replace(/\s+/g, " ").trim();
       if (!val) return;
-      const storeKey = "gsOrig_" + attr;
+      const storeKey = "gsOrig" + attr.replace(/(^|-)([a-z])/g, (m, d, c) => c.toUpperCase());
       if (!el.dataset[storeKey]) {
         el.dataset[storeKey] = val;
       }

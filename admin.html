@@ -23,6 +23,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 </head>
 <body class="gs-body">
+  <a class="gs-skip-link" href="#gsMainContent">Ana içeriğe geç</a>
     <!-- Üst Navigasyon -->
   <nav class="navbar navbar-expand-lg gs-navbar">
     <div class="container">
@@ -187,14 +188,14 @@
     </div>
   </nav>
 
-  <main class="container py-5">
+  <main id="gsMainContent" tabindex="-1" class="container py-5">
     <section class="gs-card mb-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
           <span class="gs-badge-accent mb-2 d-inline-block">Arka Yüz (Back-end) İçerik Yönetimi</span>
           <h1 class="h3 fw-bold text-white mb-1">GameShelf Yönetici (Admin) Paneli</h1>
           <p class="small text-secondary mb-0">
-            Sunucu tarafı kodlama gerektirmeden önyüzdeki duyuruları, PDF/Word/Resim eklerini, oyun kataloğu notlarını ve kurumsal içerikleri yönetin.
+            Sunucu tarafı kodlama gerektirmeden önyüzdeki duyuruları, PDF/Word/Resim eklerini, haber/blog yazılarını ve kurumsal sayfa içeriklerini yönetin.
           </p>
         </div>
         <div class="d-flex gap-2">
@@ -284,27 +285,38 @@
         </section>
 
         <!-- Önyüz Sayfa İçerik Yönetimi (Kurumsal & İletişim Veri Girişi) -->
-        <section class="gs-card mb-0">
-          <h2 class="h5 fw-bold text-white mb-1"><i class="fa fa-edit me-2 text-warning"></i>Önyüz Sayfa İçerik &amp; Katalog Yönetimi</h2>
+        <section class="gs-card mb-0" id="adminPageContentForm">
+          <h2 class="h5 fw-bold text-white mb-1"><i class="fa fa-edit me-2 text-warning"></i>Kurumsal Sayfa İçerik Yönetimi</h2>
           <p class="small text-secondary mb-3">
-            Hakkımızda, Misyon-Vizyon, İletişim ve Katalog verileri için içerik giriş ve senkronizasyon paneli.
+            Hakkımızda ve Misyon-Vizyon sayfalarının metinlerini düzenleyin. Oyun kataloğu harici API'den çekildiği için ayrıca oyun ekleme formu yoktur.
           </p>
-          <div class="row g-3 small">
-            <div class="col-md-6">
-              <div class="p-3 rounded-3 border border-secondary border-opacity-20 h-100">
-                <div class="fw-semibold text-white mb-1">Ürün / Oyun Kataloğu Yönetimi</div>
-                <p class="text-secondary mb-2">Katalogdaki ana oyun, DLC ve özel sürümlerin durum ve inceleme kayıtlarını düzenleyin.</p>
-                <a href="browse.html" class="btn btn-sm gs-btn-outline">Katalog Yönetimine Git</a>
-              </div>
+          <form id="pageContentForm" novalidate>
+            <div class="mb-3">
+              <label for="pcAbout" class="form-label small text-light">Hakkımızda — Giriş Metni</label>
+              <textarea id="pcAbout" class="form-control gs-input" rows="3"></textarea>
             </div>
-            <div class="col-md-6">
-              <div class="p-3 rounded-3 border border-secondary border-opacity-20 h-100">
-                <div class="fw-semibold text-white mb-1">Müşteri İlişkileri &amp; İletişim</div>
-                <p class="text-secondary mb-2">Şikâyet ve öneri formu yönlendirme adresi: <code class="text-light">musteri.iliskileri@gameshelf.tr</code></p>
-                <a href="contact.html" class="btn btn-sm gs-btn-outline">İletişim Sayfasını Aç</a>
-              </div>
+            <div class="mb-3">
+              <label for="pcMissionTitle" class="form-label small text-light">Misyon Başlığı</label>
+              <input id="pcMissionTitle" type="text" class="form-control gs-input" />
             </div>
-          </div>
+            <div class="mb-3">
+              <label for="pcMissionText" class="form-label small text-light">Misyon Metni</label>
+              <textarea id="pcMissionText" class="form-control gs-input" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="pcVisionTitle" class="form-label small text-light">Vizyon Başlığı</label>
+              <input id="pcVisionTitle" type="text" class="form-control gs-input" />
+            </div>
+            <div class="mb-3">
+              <label for="pcVisionText" class="form-label small text-light">Vizyon Metni</label>
+              <textarea id="pcVisionText" class="form-control gs-input" rows="3"></textarea>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <button type="submit" class="btn gs-btn-primary px-4">İçeriği Kaydet</button>
+              <button type="button" class="btn gs-btn-outline" id="pcResetBtn">Varsayılana Dön</button>
+              <span id="pcStatus" class="small text-success d-none" role="status"></span>
+            </div>
+          </form>
         </section>
       </div>
 
@@ -341,6 +353,7 @@
           <div class="fw-semibold text-white mb-2">Adres &amp; İletişim</div>
           <div class="text-secondary mb-1"><i class="fa fa-map-marker-alt me-2 text-secondary"></i>Kabaoğlu Mah. Baki Komsuoğlu Cad. No:515, Umuttepe / İzmit, Kocaeli</div>
           <div class="text-secondary mb-1"><i class="fa fa-envelope me-2 text-secondary"></i>iletisim@gameshelf.tr • musteri.iliskileri@gameshelf.tr</div>
+          <div class="text-secondary mb-1"><i class="fa fa-phone me-2 text-secondary"></i><a href="tel:+902620000000" class="text-secondary text-decoration-none">0262 000 00 00</a></div>
           <div class="text-secondary"><i class="fa fa-globe me-2 text-secondary"></i>https://gameshelf.tr</div>
         </div>
         <div class="col-lg-4">
@@ -354,10 +367,10 @@
             <a href="admin.html" class="text-secondary text-decoration-none">Admin Paneli</a>
           </div>
           <div class="d-flex gap-3 fs-6">
-            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam"><i class="fab fa-steam"></i></a>
-            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam" aria-label="Steam"><i class="fab fa-steam"></i></a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
           </div>
         </div>
       </div>
@@ -368,7 +381,7 @@
       </div>
     </div>
   </footer>
-  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="js/services/gameShelfService.js"></script>
   <script src="js/utils/globalSearch.js"></script>
   <script>
@@ -484,6 +497,41 @@
         statusEl.classList.remove("d-none");
         await renderAdminList();
       });
+
+
+      // === Kurumsal Sayfa İçerik Yönetimi (localStorage, sunucu kodu yok) ===
+      (function initPageContentAdmin() {
+        const KEY = "gs_page_content_v1";
+        const map = { pcAbout: "about.intro", pcMissionTitle: "mission.title", pcMissionText: "mission.text", pcVisionTitle: "vision.title", pcVisionText: "vision.text" };
+        const defaults = {
+          "about.intro": "GameShelf, oyuncuların oynadıkları oyunları düzenli bir oyun günlüğünde kayıt altına almasını, oynanış sürelerini ve deneyim notlarını arşivlemesini, ayrıca topluluk incelemeleri üzerinden yeni yapımlar keşfetmesini sağlayan modern bir web platformudur.",
+          "mission.title": "Her Oyuncuya Düzenli ve Anlamlı Bir Oyun Günlüğü Sunmak",
+          "mission.text": "Oyuncuların tamamladığı, yarıda bıraktığı veya oynamayı planladığı oyunları tek bir merkezde toplamalarını sağlamak.",
+          "vision.title": "Dijital Oyun Arşivleme ve Keşifte Referans Bir Platform Olmak",
+          "vision.text": "Oyuncunun zamanını, zevkini ve derinlikli değerlendirmelerini merkeze alan bir keşif platformu olmak."
+        };
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+        const status = document.getElementById("pcStatus");
+        function fill() {
+          Object.keys(map).forEach((id) => { document.getElementById(id).value = saved[map[id]] || defaults[map[id]]; });
+        }
+        fill();
+        document.getElementById("pageContentForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const out = {};
+          Object.keys(map).forEach((id) => { out[map[id]] = document.getElementById(id).value.trim(); });
+          try { localStorage.setItem(KEY, JSON.stringify(out)); saved = out; } catch (err) {}
+          status.textContent = "Kaydedildi. Hakkımızda ve Misyon-Vizyon sayfalarında yayında.";
+          status.classList.remove("d-none");
+        });
+        document.getElementById("pcResetBtn").addEventListener("click", () => {
+          try { localStorage.removeItem(KEY); } catch (err) {}
+          saved = {}; fill();
+          status.textContent = "Varsayılan içeriğe dönüldü.";
+          status.classList.remove("d-none");
+        });
+      })();
 
       await renderAdminList();
     })();

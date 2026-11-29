@@ -22,6 +22,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 </head>
 <body class="gs-body">
+  <a class="gs-skip-link" href="#gsMainContent">Ana içeriğe geç</a>
     <!-- Üst Navigasyon -->
   <nav class="navbar navbar-expand-lg gs-navbar">
     <div class="container">
@@ -186,7 +187,7 @@
     </div>
   </nav>
 
-  <main class="container py-5">
+  <main id="gsMainContent" tabindex="-1" class="container py-5">
     <section class="gs-card mb-4">
       <span class="gs-badge-accent mb-2 d-inline-block">Stratejik Yol Haritası</span>
       <h1 class="h3 fw-bold text-white mb-2">Misyonumuz ve Vizyonumuz</h1>
@@ -201,8 +202,8 @@
           <div class="d-flex align-items-center gap-2 mb-3">
             <span class="gs-badge-accent"><i class="fa fa-bullseye me-1"></i> Misyonumuz</span>
           </div>
-          <h2 class="h5 fw-bold text-white mb-3">Her Oyuncuya Düzenli ve Anlamlı Bir Oyun Günlüğü Sunmak</h2>
-          <p class="small text-secondary mb-3" style="line-height: 1.75;">
+          <h2 class="h5 fw-bold text-white mb-3" data-gs-content="mission.title">Her Oyuncuya Düzenli ve Anlamlı Bir Oyun Günlüğü Sunmak</h2>
+          <p class="small text-secondary mb-3" data-gs-content="mission.text" style="line-height: 1.75;">
             Oyuncuların tamamladığı, yarıda bıraktığı veya oynamayı planladığı oyunları tek bir merkezde toplamalarını; oturum bazlı oynanış sürelerini ve kişisel notlarını kalıcı olarak saklamalarını sağlıyoruz.
           </p>
           <ul class="small text-light mb-0 ps-3" style="line-height: 1.8;">
@@ -218,8 +219,8 @@
           <div class="d-flex align-items-center gap-2 mb-3">
             <span class="gs-badge-accent"><i class="fa fa-eye me-1"></i> Vizyonumuz</span>
           </div>
-          <h2 class="h5 fw-bold text-white mb-3">Dijital Oyun Arşivleme ve Keşifte Referans Bir Platform Olmak</h2>
-          <p class="small text-secondary mb-3" style="line-height: 1.75;">
+          <h2 class="h5 fw-bold text-white mb-3" data-gs-content="vision.title">Dijital Oyun Arşivleme ve Keşifte Referans Bir Platform Olmak</h2>
+          <p class="small text-secondary mb-3" data-gs-content="vision.text" style="line-height: 1.75;">
             Yüzeysel skor tabloları yerine oyuncunun zamanını, zevkini ve derinlikli değerlendirmelerini merkeze alan; açık veri akışlarıyla sürekli gelişen yenilikçi bir topluluk ekosistemi oluşturmayı hedefliyoruz.
           </p>
           <ul class="small text-light mb-0 ps-3" style="line-height: 1.8;">
@@ -252,6 +253,7 @@
           <div class="fw-semibold text-white mb-2">Adres &amp; İletişim</div>
           <div class="text-secondary mb-1"><i class="fa fa-map-marker-alt me-2 text-secondary"></i>Kabaoğlu Mah. Baki Komsuoğlu Cad. No:515, Umuttepe / İzmit, Kocaeli</div>
           <div class="text-secondary mb-1"><i class="fa fa-envelope me-2 text-secondary"></i>iletisim@gameshelf.tr • musteri.iliskileri@gameshelf.tr</div>
+          <div class="text-secondary mb-1"><i class="fa fa-phone me-2 text-secondary"></i><a href="tel:+902620000000" class="text-secondary text-decoration-none">0262 000 00 00</a></div>
           <div class="text-secondary"><i class="fa fa-globe me-2 text-secondary"></i>https://gameshelf.tr</div>
         </div>
         <div class="col-lg-4">
@@ -265,10 +267,10 @@
             <a href="admin.html" class="text-secondary text-decoration-none">Admin Paneli</a>
           </div>
           <div class="d-flex gap-3 fs-6">
-            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam"><i class="fab fa-steam"></i></a>
-            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam" aria-label="Steam"><i class="fab fa-steam"></i></a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
           </div>
         </div>
       </div>
@@ -279,6 +281,7 @@
       </div>
     </div>
   </footer>
-  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils/pageContent.js"></script>
 </body>
 </html>

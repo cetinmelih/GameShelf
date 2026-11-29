@@ -172,6 +172,7 @@
   </style>
 </head>
 <body>
+  <a class="gs-skip-link" href="#gsMainContent">Ana içeriğe geç</a>
   <nav class="navbar navbar-expand-lg gs-navbar">
     <div class="container">
       <a class="navbar-brand gs-brand-link text-white fw-bold" href="index.html">
@@ -281,7 +282,7 @@
     </div>
   </header>
 
-  <main class="container py-4">
+  <main id="gsMainContent" tabindex="-1" class="container py-4">
 
     <!-- 1. BÖLÜM: KOLEKSİYON GELİŞİMİ -->
     <section class="gs-stat-section-card" aria-labelledby="secCollectionTitle">
@@ -623,14 +624,50 @@
 
   <div class="gs-chart-tooltip" id="gsChartTooltip"></div>
 
-  <footer class="border-top border-secondary border-opacity-25 py-4 mt-4">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary">
-      <div>GameShelf • Dijital Oyun Kataloğu, Kişisel Raf &amp; Topluluk Analitiği</div>
-      <div class="d-flex gap-3">
-        <a href="index.html" class="text-secondary text-decoration-none">Ana Sayfa</a>
-        <a href="browse.html" class="text-secondary text-decoration-none">Katalog</a>
-        <a href="about.html" class="text-secondary text-decoration-none">Hakkımızda</a>
-        <a href="contact.html" class="text-secondary text-decoration-none">İletişim</a>
+  <footer class="border-top border-secondary border-opacity-15 py-4 mt-5" style="background: rgba(11, 13, 18, 0.72);">
+    <div class="container">
+      <div class="row g-4 small">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 text-white fw-bold mb-2">
+            <img src="assets/images/logo.png" alt="GameShelf" style="height: 26px;" />
+            <span>GameShelf</span>
+          </div>
+          <p class="text-secondary mb-2" style="line-height: 1.6;">
+            Kişisel oyun günlüğü, koleksiyon rafı ve topluluk inceleme platformu. TBL303 Web Tasarımı Dersi kapsamında geliştirilmiştir.
+          </p>
+          <div class="text-secondary">
+            <strong class="text-light">Tasarımcı:</strong> Melih Çetin • Bilişim Sistemleri Mühendisliği (Kocaeli Üniversitesi)
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="fw-semibold text-white mb-2">Adres &amp; İletişim</div>
+          <div class="text-secondary mb-1"><i class="fa fa-map-marker-alt me-2 text-secondary"></i>Kabaoğlu Mah. Baki Komsuoğlu Cad. No:515, Umuttepe / İzmit, Kocaeli</div>
+          <div class="text-secondary mb-1"><i class="fa fa-envelope me-2 text-secondary"></i>iletisim@gameshelf.tr • musteri.iliskileri@gameshelf.tr</div>
+          <div class="text-secondary mb-1"><i class="fa fa-phone me-2 text-secondary"></i><a href="tel:+902620000000" class="text-secondary text-decoration-none">0262 000 00 00</a></div>
+          <div class="text-secondary"><i class="fa fa-globe me-2 text-secondary"></i>https://gameshelf.tr</div>
+        </div>
+        <div class="col-lg-4">
+          <div class="fw-semibold text-white mb-2">Hızlı Bağlantılar &amp; Sosyal</div>
+          <div class="d-flex flex-wrap gap-3 mb-2">
+            <a href="index.html" class="text-secondary text-decoration-none">Ana Sayfa</a>
+            <a href="browse.html" class="text-secondary text-decoration-none">Ürünlerimiz</a>
+            <a href="announcements.html" class="text-secondary text-decoration-none">Duyurular</a>
+            <a href="about.html" class="text-secondary text-decoration-none">Hakkımızda</a>
+            <a href="contact.html" class="text-secondary text-decoration-none">İletişim</a>
+            <a href="admin.html" class="text-secondary text-decoration-none">Admin Paneli</a>
+          </div>
+          <div class="d-flex gap-3 fs-6">
+            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam" aria-label="Steam"><i class="fab fa-steam"></i></a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary border-opacity-15 my-3" />
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary">
+        <div>© 2026 <strong class="text-white">GameShelf</strong> — Tüm hakları saklıdır.</div>
+        <div>Kocaeli Üniversitesi • TBL303 Web Tasarımı</div>
       </div>
     </div>
   </footer>

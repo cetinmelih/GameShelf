@@ -21,6 +21,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 </head>
 <body class="gs-body">
+  <a class="gs-skip-link" href="#gsMainContent">Ana içeriğe geç</a>
 
     <!-- Üst Navigasyon -->
   <nav class="navbar navbar-expand-lg gs-navbar">
@@ -248,8 +249,29 @@
     </div>
   </section>
 
+
+  <!-- ÖNE ÇIKAN OYUNLAR: Otomatik değişen, tıklanabilir slider (detay sayfasına yönlendirir) -->
+  <section class="container pt-4" aria-label="Öne çıkan oyunlar slider">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="gs-section-title mb-0">Öne Çıkan Oyunlar</h2>
+      <button type="button" class="btn btn-sm gs-btn-outline" id="gsSliderToggle" aria-pressed="false" aria-label="Slider'ı duraklat">
+        <i class="fa fa-pause" aria-hidden="true"></i> <span>Duraklat</span>
+      </button>
+    </div>
+    <div id="gsFeaturedCarousel" class="carousel slide gs-feature-carousel" aria-roledescription="carousel" aria-label="Öne çıkan oyunlar">
+      <div class="carousel-indicators" id="gsFeaturedIndicators"></div>
+      <div class="carousel-inner" id="gsFeaturedSlides"></div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#gsFeaturedCarousel" data-bs-slide="prev" aria-label="Önceki oyun">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#gsFeaturedCarousel" data-bs-slide="next" aria-label="Sonraki oyun">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
   <!-- SADE EDİTÖR SEÇKİSİ & HABERLER BÖLÜMÜ -->
-  <main class="container py-4">
+  <main id="gsMainContent" tabindex="-1" class="container py-4">
     <section class="gs-card mb-0">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
@@ -267,7 +289,7 @@
 
   <!-- Haber / Makale Okuma Modalı -->
   <div class="gs-journal-backdrop" id="homeArticleBackdrop"></div>
-  <section class="gs-journal-overlay" id="homeArticleOverlay" aria-hidden="true" style="max-width: 660px;">
+  <section class="gs-journal-overlay" id="homeArticleOverlay" aria-hidden="true" style="max-width: 660px;" role="dialog" aria-modal="true" aria-label="Ayrıntı penceresi">
     <div class="d-flex justify-content-between align-items-start gap-3 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
       <div>
         <span class="gs-badge-accent mb-2 d-inline-block" id="homeArticleTag">Haber</span>
@@ -303,6 +325,7 @@
           <div class="fw-semibold text-white mb-2">Adres &amp; İletişim</div>
           <div class="text-secondary mb-1"><i class="fa fa-map-marker-alt me-2 text-secondary"></i>Kabaoğlu Mah. Baki Komsuoğlu Cad. No:515, Umuttepe / İzmit, Kocaeli</div>
           <div class="text-secondary mb-1"><i class="fa fa-envelope me-2 text-secondary"></i>iletisim@gameshelf.tr • musteri.iliskileri@gameshelf.tr</div>
+          <div class="text-secondary mb-1"><i class="fa fa-phone me-2 text-secondary"></i><a href="tel:+902620000000" class="text-secondary text-decoration-none">0262 000 00 00</a></div>
           <div class="text-secondary"><i class="fa fa-globe me-2 text-secondary"></i>https://gameshelf.tr</div>
         </div>
         <div class="col-lg-4">
@@ -316,10 +339,10 @@
             <a href="admin.html" class="text-secondary text-decoration-none">Admin Paneli</a>
           </div>
           <div class="d-flex gap-3 fs-6">
-            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam"><i class="fab fa-steam"></i></a>
-            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam" aria-label="Steam"><i class="fab fa-steam"></i></a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
           </div>
         </div>
       </div>
@@ -331,7 +354,10 @@
     </div>
   </footer>
 
-  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+  <!-- Steam tarzı hover kartviziti (script'lerden ÖNCE tanımlı olmalı) -->
+  <div class="gs-steam-hovercard" id="gsSteamHoverCard" aria-hidden="true"></div>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="js/services/gameShelfService.js"></script>
   <script src="js/utils/globalSearch.js"></script>
   <script>
@@ -380,6 +406,7 @@
         const cardEl = document.getElementById("gsSteamHoverCard");
         const stageWrap = document.querySelector(".gs-stream-stage-wrap");
         if (!cardEl || !stageWrap) return;
+        if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
 
         let hoverTimer = null;
         let activeCardHost = null;
@@ -417,10 +444,20 @@
             ? "Not in shelf"
             : "Rafta değil";
 
+          const st = g.communityStats || {};
+          const fmt = (n) => (n || n === 0) ? Number(n).toLocaleString(isEn ? "en-US" : "tr-TR") : "—";
+          const relDate = g.releaseDate ? String(g.releaseDate) : "";
+          const shots = (g.media || []).filter((m) => m.type === "image").slice(0, 3);
+          const shotsHtml = shots.length
+            ? `<div class="gs-hc-shots">${shots.map((m) => `<img src="${escapeHtml(m.src)}" loading="lazy" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(m.fallbackSrc || g.coverImage)}" alt="" />`).join("")}</div>`
+            : "";
+          const modesText = (g.modes || []).slice(0, 2).join(", ");
+          const themesHtml = (g.themes || []).slice(0, 3).map((t) => `<span class="gs-hc-tag gs-hc-tag--theme">${escapeHtml(t)}</span>`).join("");
+
           cardEl.innerHTML = `
             <div class="gs-hc-banner">
-              <img src="${escapeHtml(g.heroImage || g.coverImage)}"
-                   onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(g.coverImage)}"
+              <img loading="lazy" decoding="async" src="${escapeHtml(g.heroImage || g.coverImage)}"
+                   onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(g.fallbackHero || g.coverImage)}"
                    alt="${escapeHtml(g.title)}" />
               <div class="gs-hc-banner-grad"></div>
               <div class="gs-hc-badges">
@@ -434,8 +471,19 @@
               <div class="gs-hc-meta">
                 ${escapeHtml(g.studio || "Studio")}${platformsText ? " • " + escapeHtml(platformsText) : ""}
               </div>
+              ${shotsHtml}
               <p class="gs-hc-desc">${escapeHtml(shortDesc)}</p>
-              ${genresHtml ? `<div class="gs-hc-tags">${genresHtml}</div>` : ""}
+              <dl class="gs-hc-facts">
+                ${relDate ? `<div><dt>${isEn ? "Release" : "Çıkış"}</dt><dd>${escapeHtml(relDate)}</dd></div>` : ""}
+                ${modesText ? `<div><dt>${isEn ? "Mode" : "Mod"}</dt><dd>${escapeHtml(modesText)}</dd></div>` : ""}
+                ${st.mainStoryHours ? `<div><dt>${isEn ? "Main story" : "Ana hikâye"}</dt><dd>~${st.mainStoryHours} ${isEn ? "hrs" : "saat"}</dd></div>` : ""}
+              </dl>
+              <div class="gs-hc-stats">
+                <span title="${isEn ? "Played" : "Oynayan"}"><i class="fa fa-gamepad"></i> ${fmt(st.plays)}</span>
+                <span title="${isEn ? "Playing now" : "Şu an oynayan"}"><i class="fa fa-play"></i> ${fmt(st.playing)}</span>
+                <span title="${isEn ? "Favorites" : "Favori"}"><i class="fa fa-heart"></i> ${fmt(st.favorites)}</span>
+              </div>
+              ${genresHtml || themesHtml ? `<div class="gs-hc-tags">${genresHtml}${themesHtml}</div>` : ""}
               <div class="gs-hc-footer">
                 <span class="small text-secondary">${escapeHtml(statusText)}</span>
                 <a href="details.html?id=${g.id}" class="btn btn-xs gs-btn-primary rounded-pill px-2 py-0" style="font-size:0.72rem;">
@@ -446,8 +494,8 @@
           `;
 
           const rect = hostEl.getBoundingClientRect();
-          const cardW = 290;
-          const cardH = 310;
+          const cardW = 310;
+          const cardH = cardEl.offsetHeight || 380;
           const margin = 12;
 
           let left = rect.right + 10;
@@ -479,13 +527,20 @@
             if (activeCardHost === host) {
               showHoverCardFor(host);
             }
-          }, 1000);
+          }, 350);
         }
 
         stageWrap.addEventListener("mousemove", (e) => {
           const host = e.target.closest("[data-hover-game-id]");
           scheduleHoverFor(host);
         });
+
+        stageWrap.addEventListener("focusin", (e) => {
+          const host = e.target.closest("[data-hover-game-id]");
+          if (host) { clearTimeout(hoverTimer); activeCardHost = host; showHoverCardFor(host); }
+        });
+        stageWrap.addEventListener("focusout", () => { if (!isPointerInsidePopup) hideHoverCard(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideHoverCard(); });
 
         stageWrap.addEventListener("mouseleave", () => {
           setTimeout(() => {
@@ -530,7 +585,7 @@
             </div>
 
             <a href="details.html?id=${g.id}" class="gs-cover-card-link" title="${escapeHtml(g.title)}">
-              <img src="${escapeHtml(g.coverImage)}"
+              <img loading="lazy" decoding="async" src="${escapeHtml(g.coverImage)}"
                    onload="window.gsHandleCoverLoad(this)"
                    onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}"
                    data-fb="${escapeHtml(g.fallbackCover || g.coverImage)}"
@@ -579,7 +634,7 @@
             return `
               <article class="gs-review-stream-card">
                 <a href="${gHref}" class="gs-review-stream-thumb" title="${escapeHtml(gTitle)}">
-                  <img src="${gCover}"
+                  <img loading="lazy" decoding="async" src="${gCover}"
                        onload="window.gsHandleCoverLoad(this)"
                        onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}"
                        data-fb="${gCoverFb}"
@@ -617,8 +672,8 @@
         const { games, reviews, news } = await GameShelfService.getCatalogData({ forceRefresh, skipLiveFetch });
         cachedCatalogGames = games;
 
-        const signature = `${games.length}_${games.map((g) => `${g.id}:${g.collectionStatus}:${g.isFavorite}`).join(",")}_${reviews.map((r) => `${r.id}:${r.upvotes}:${r.downvotes}`).join(",")}`;
-        if (!forceRefresh && signature === lastRenderedSignature) {
+        const signature = `${games.length}_${games.map((g) => `${g.id}:${g.collectionStatus}:${g.isFavorite}`).join(",")}_${reviews.map((r) => `${r.id}:${r.upvotes}:${r.downvotes}`).join(",")}_${news.map((n) => n.id).join(",")}`;
+        if (signature === lastRenderedSignature) {
           return;
         }
         lastRenderedSignature = signature;
@@ -628,6 +683,53 @@
           .sort((a, b) => (b.communityStats?.plays || 0) - (a.communityStats?.plays || 0))
           .slice(0, 18);
         document.getElementById("trackPopularGames").innerHTML = buildPopularTrack(popularGames);
+
+
+        // 1b. Öne çıkan slider (en az 3 oyun, otomatik ilerler, tıklanınca detay sayfası)
+        (function renderFeaturedSlider() {
+          const featured = [...games]
+            .filter((g) => g.entryType === "base" || !g.entryType)
+            .sort((a, b) => (b.communityStats?.plays || 0) - (a.communityStats?.plays || 0))
+            .slice(0, 5);
+          const slidesEl = document.getElementById("gsFeaturedSlides");
+          const sig = featured.map((g) => g.id).join(",");
+          if (!slidesEl || featured.length === 0 || slidesEl.dataset.sig === sig) return;
+          slidesEl.dataset.sig = sig;
+          slidesEl.innerHTML = featured.map((g, i) => {
+            const genres = (g.genres || []).slice(0, 3).join(" • ");
+            const desc = String(g.description || "").slice(0, 150);
+            return `
+              <div class="carousel-item ${i === 0 ? "active" : ""}" aria-roledescription="slide" aria-label="${i + 1} / ${featured.length}">
+                <a href="details.html?id=${g.id}" class="gs-feature-slide" aria-label="${escapeHtml(g.title)} detay sayfasına git">
+                  <img fetchpriority="high" src="${escapeHtml(g.heroImage || g.coverImage)}"
+                       onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}"
+                       data-fb="${escapeHtml(g.fallbackHero || g.coverImage)}" alt="${escapeHtml(g.title)} tanıtım görseli" />
+                  <div class="gs-feature-caption">
+                    <span class="gs-badge-accent mb-2 d-inline-block">${escapeHtml(genres || "Oyun")}</span>
+                    <h3 class="h4 fw-bold text-white mb-1">${escapeHtml(g.title)}</h3>
+                    <p class="small mb-2">${escapeHtml(desc)}${desc.length >= 150 ? "…" : ""}</p>
+                    <span class="btn btn-sm gs-btn-primary">Detayları Gör →</span>
+                  </div>
+                </a>
+              </div>`;
+          }).join("");
+          document.getElementById("gsFeaturedIndicators").innerHTML = featured.map((g, i) =>
+            `<button type="button" data-bs-target="#gsFeaturedCarousel" data-bs-slide-to="${i}" class="${i === 0 ? "active" : ""}" ${i === 0 ? 'aria-current="true"' : ""} aria-label="${escapeHtml(g.title)}"></button>`
+          ).join("");
+          const carEl = document.getElementById("gsFeaturedCarousel");
+          if (!window.gsFeaturedCarouselInst) {
+            window.gsFeaturedCarouselInst = new bootstrap.Carousel(carEl, { interval: 4500, ride: "carousel", pause: "hover", touch: true });
+            const tgl = document.getElementById("gsSliderToggle");
+            let paused = false;
+            tgl.addEventListener("click", () => {
+              paused = !paused;
+              if (paused) window.gsFeaturedCarouselInst.pause(); else window.gsFeaturedCarouselInst.cycle();
+              tgl.setAttribute("aria-pressed", String(paused));
+              tgl.setAttribute("aria-label", paused ? "Slider'ı oynat" : "Slider'ı duraklat");
+              tgl.innerHTML = paused ? '<i class="fa fa-play" aria-hidden="true"></i> <span>Oynat</span>' : '<i class="fa fa-pause" aria-hidden="true"></i> <span>Duraklat</span>';
+            });
+          }
+        })();
 
         // 2. Orta Şerit (3D Ön Plan): Yeni Oyunlar
         const newestGames = [...games]
@@ -651,7 +753,7 @@
               return `
             <div class="col-md-6 col-lg-4">
               <article class="gs-news-card h-100" style="cursor:pointer;" data-open-news="${idx}">
-                <img src="${escapeHtml(item.image)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(item.fallbackImage || item.image)}" alt="${escapeHtml(item.title)}" />
+                <img loading="lazy" decoding="async" src="${escapeHtml(item.image)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(item.fallbackImage || item.image)}" alt="${escapeHtml(item.title)}" />
                 <div class="p-3 d-flex flex-column flex-grow-1">
                   <div class="d-flex justify-content-between align-items-center gap-1 mb-1">
                     <span class="gs-badge-accent" style="font-size:0.65rem; padding:0.12rem 0.48rem;">${escapeHtml(item.category)}</span>
@@ -793,7 +895,7 @@
             .map(
               (g, idx) => `
               <a href="details.html?id=${g.id}" class="gs-suggestion-item" data-suggestion-idx="${idx}" role="option">
-                <img src="${escapeHtml(g.coverImage)}"
+                <img loading="lazy" decoding="async" src="${escapeHtml(g.coverImage)}"
                      onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}"
                      data-fb="${escapeHtml(g.fallbackCover || g.coverImage)}"
                      alt="${escapeHtml(g.title)}"
@@ -889,6 +991,7 @@
         artOverlay.setAttribute("aria-hidden", "true");
       }
       document.getElementById("closeHomeArticleBtn").addEventListener("click", closeArt);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeArt(); });
       artBackdrop.addEventListener("click", closeArt);
 
       document.getElementById("homeNewsGrid").addEventListener("click", async (e) => {
@@ -901,6 +1004,7 @@
         document.getElementById("homeArticleTitle").textContent = article.title;
         document.getElementById("homeArticleMeta").textContent = `${escapeHtml(article.source)} • ${escapeHtml(article.date)} • ${escapeHtml(article.readTime)}`;
         document.getElementById("homeArticleImg").src = article.image;
+        document.getElementById("homeArticleImg").alt = article.title || "Duyuru görseli";
         document.getElementById("homeArticleBody").textContent = article.content || article.excerpt;
         const attBox = document.getElementById("homeArticleAttachments");
         if (attBox) {
@@ -935,7 +1039,6 @@
       }, 60000);
     })();
   </script>
-  <!-- Steam Tarzı 1 Saniye Hover Oyun Kartviziti -->
-  <div class="gs-steam-hovercard" id="gsSteamHoverCard" aria-hidden="true"></div>
+
 </body>
 </html>

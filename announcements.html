@@ -22,6 +22,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 </head>
 <body class="gs-body">
+  <a class="gs-skip-link" href="#gsMainContent">Ana içeriğe geç</a>
     <!-- Üst Navigasyon -->
   <nav class="navbar navbar-expand-lg gs-navbar">
     <div class="container">
@@ -186,7 +187,7 @@
     </div>
   </nav>
 
-  <main class="container py-5">
+  <main id="gsMainContent" tabindex="-1" class="container py-5">
     <section class="gs-card mb-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
@@ -223,7 +224,7 @@
 
   <!-- Duyuru Ayrıntı Modalı -->
   <div class="gs-journal-backdrop" id="annBackdrop"></div>
-  <section class="gs-journal-overlay" id="annOverlay" aria-hidden="true" style="max-width: 680px;">
+  <section class="gs-journal-overlay" id="annOverlay" aria-hidden="true" style="max-width: 680px;" role="dialog" aria-modal="true" aria-label="Ayrıntı penceresi">
     <div class="d-flex justify-content-between align-items-start gap-3 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
       <div>
         <span class="gs-badge-accent mb-2 d-inline-block" id="annModalTag">Duyuru</span>
@@ -259,6 +260,7 @@
           <div class="fw-semibold text-white mb-2">Adres &amp; İletişim</div>
           <div class="text-secondary mb-1"><i class="fa fa-map-marker-alt me-2 text-secondary"></i>Kabaoğlu Mah. Baki Komsuoğlu Cad. No:515, Umuttepe / İzmit, Kocaeli</div>
           <div class="text-secondary mb-1"><i class="fa fa-envelope me-2 text-secondary"></i>iletisim@gameshelf.tr • musteri.iliskileri@gameshelf.tr</div>
+          <div class="text-secondary mb-1"><i class="fa fa-phone me-2 text-secondary"></i><a href="tel:+902620000000" class="text-secondary text-decoration-none">0262 000 00 00</a></div>
           <div class="text-secondary"><i class="fa fa-globe me-2 text-secondary"></i>https://gameshelf.tr</div>
         </div>
         <div class="col-lg-4">
@@ -272,10 +274,10 @@
             <a href="admin.html" class="text-secondary text-decoration-none">Admin Paneli</a>
           </div>
           <div class="d-flex gap-3 fs-6">
-            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam"><i class="fab fa-steam"></i></a>
-            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam" aria-label="Steam"><i class="fab fa-steam"></i></a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
           </div>
         </div>
       </div>
@@ -286,7 +288,7 @@
       </div>
     </div>
   </footer>
-  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="js/services/gameShelfService.js"></script>
   <script src="js/utils/globalSearch.js"></script>
   <script>
@@ -331,7 +333,7 @@
           return `
             <div class="col-md-6 col-lg-4">
               <article class="gs-news-card h-100" style="cursor:pointer;" data-ann-id="${esc(item.id)}">
-                <img src="${esc(item.image)}" onerror="this.src='assets/images/games/cp2077-hero.jpg'" alt="${esc(item.title)}" />
+                <img loading="lazy" decoding="async" src="${esc(item.image)}" onerror="this.src='assets/images/games/cp2077-hero.jpg'" alt="${esc(item.title)}" />
                 <div class="p-3 d-flex flex-column flex-grow-1">
                   <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
                     <span class="gs-badge-accent" style="font-size:0.68rem;">${esc(item.category)}</span>
@@ -353,6 +355,7 @@
       const backdrop = document.getElementById("annBackdrop");
       const overlay = document.getElementById("annOverlay");
 
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
       function closeModal() {
         backdrop.classList.remove("active");
         overlay.classList.remove("active");
@@ -372,6 +375,7 @@
         document.getElementById("annModalTitle").textContent = item.title;
         document.getElementById("annModalMeta").textContent = `${esc(item.source || "GameShelf")} • ${esc(item.date || item.publishedAt)} (${item.publishedAt || ""})`;
         document.getElementById("annModalImg").src = item.image || "assets/images/games/cp2077-hero.jpg";
+        document.getElementById("annModalImg").alt = item.title || "Duyuru görseli";
         document.getElementById("annModalBody").textContent = item.content || item.excerpt || "";
 
         const attBox = document.getElementById("annModalAttachments");

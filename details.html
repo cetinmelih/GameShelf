@@ -21,6 +21,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 </head>
 <body class="gs-body">
+  <a class="gs-skip-link" href="#gsMainContent">Ana içeriğe geç</a>
 
     <!-- Üst Navigasyon -->
   <nav class="navbar navbar-expand-lg gs-navbar">
@@ -186,8 +187,8 @@
     </div>
   </nav>
 
-  <!-- Prototip Renk Paleti & Sayfa Test Çubuğu -->
-  <div class="gs-game-switcher">
+  <!-- Renk Paleti Demo Çubuğu: yalnızca ?demo=1 ile görünür -->
+  <div class="gs-game-switcher" id="gsPaletteDemoBar" hidden>
     <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div class="d-flex align-items-center gap-2 flex-wrap">
         <span class="text-secondary"><i class="fa fa-palette me-1"></i> Dinamik Kapak Paleti Testi:</span>
@@ -319,7 +320,7 @@
 
   <!-- SAYFA ORTASINDA AÇILAN OYUN GÜNLÜĞÜM, PUANLAMA & İNCELEME OVERLAY MODALI -->
   <div class="gs-journal-backdrop" id="journalBackdrop"></div>
-  <section class="gs-journal-overlay" id="journalOverlay" aria-hidden="true">
+  <section class="gs-journal-overlay" id="journalOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Ayrıntı penceresi">
     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary border-opacity-25">
       <div>
         <h2 class="gs-section-title mb-0" id="overlayGameHeading">Oyun Günlüğüm, Puanlama & İnceleme</h2>
@@ -432,7 +433,7 @@
 
   <!-- Blog / Haber Okuma Modalı -->
   <div class="gs-journal-backdrop" id="articleBackdrop"></div>
-  <section class="gs-journal-overlay" id="articleOverlay" aria-hidden="true" style="max-width: 680px;">
+  <section class="gs-journal-overlay" id="articleOverlay" aria-hidden="true" style="max-width: 680px;" role="dialog" aria-modal="true" aria-label="Ayrıntı penceresi">
     <div class="d-flex justify-content-between align-items-start gap-3 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
       <div>
         <span class="gs-badge-accent mb-2 d-inline-block" id="articleModalTag">Blog</span>
@@ -448,7 +449,7 @@
   </section>
 
   <!-- ANA İÇERİK (Normal Kaydırma) -->
-  <main class="container py-4">
+  <main id="gsMainContent" tabindex="-1" class="container py-4">
     <div class="row g-4">
       <!-- Sol Ana Kolon: Özgün Telemetri + Metacritic, Editions & DLCs, Topluluk İncelemeleri -->
       <div class="col-lg-8">
@@ -636,7 +637,55 @@
     </div>
   </main>
 
-  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+    <footer class="border-top border-secondary border-opacity-15 py-4 mt-5" style="background: rgba(11, 13, 18, 0.72);">
+    <div class="container">
+      <div class="row g-4 small">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 text-white fw-bold mb-2">
+            <img src="assets/images/logo.png" alt="GameShelf" style="height: 26px;" />
+            <span>GameShelf</span>
+          </div>
+          <p class="text-secondary mb-2" style="line-height: 1.6;">
+            Kişisel oyun günlüğü, koleksiyon rafı ve topluluk inceleme platformu. TBL303 Web Tasarımı Dersi kapsamında geliştirilmiştir.
+          </p>
+          <div class="text-secondary">
+            <strong class="text-light">Tasarımcı:</strong> Melih Çetin • Bilişim Sistemleri Mühendisliği (Kocaeli Üniversitesi)
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="fw-semibold text-white mb-2">Adres &amp; İletişim</div>
+          <div class="text-secondary mb-1"><i class="fa fa-map-marker-alt me-2 text-secondary"></i>Kabaoğlu Mah. Baki Komsuoğlu Cad. No:515, Umuttepe / İzmit, Kocaeli</div>
+          <div class="text-secondary mb-1"><i class="fa fa-envelope me-2 text-secondary"></i>iletisim@gameshelf.tr • musteri.iliskileri@gameshelf.tr</div>
+          <div class="text-secondary mb-1"><i class="fa fa-phone me-2 text-secondary"></i><a href="tel:+902620000000" class="text-secondary text-decoration-none">0262 000 00 00</a></div>
+          <div class="text-secondary"><i class="fa fa-globe me-2 text-secondary"></i>https://gameshelf.tr</div>
+        </div>
+        <div class="col-lg-4">
+          <div class="fw-semibold text-white mb-2">Hızlı Bağlantılar &amp; Sosyal</div>
+          <div class="d-flex flex-wrap gap-3 mb-2">
+            <a href="index.html" class="text-secondary text-decoration-none">Ana Sayfa</a>
+            <a href="browse.html" class="text-secondary text-decoration-none">Ürünlerimiz</a>
+            <a href="announcements.html" class="text-secondary text-decoration-none">Duyurular</a>
+            <a href="about.html" class="text-secondary text-decoration-none">Hakkımızda</a>
+            <a href="contact.html" class="text-secondary text-decoration-none">İletişim</a>
+            <a href="admin.html" class="text-secondary text-decoration-none">Admin Paneli</a>
+          </div>
+          <div class="d-flex gap-3 fs-6">
+            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam" aria-label="Steam"><i class="fab fa-steam"></i></a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary border-opacity-15 my-3" />
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary">
+        <div>© 2026 <strong class="text-white">GameShelf</strong> — Tüm hakları saklıdır.</div>
+        <div>Kocaeli Üniversitesi • TBL303 Web Tasarımı</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="js/utils/paletteExtractor.js"></script>
   <script src="js/services/gameShelfService.js"></script>
   <script src="js/utils/globalSearch.js"></script>
@@ -712,13 +761,16 @@
       } = detailsData;
 
 
+      const IS_DEMO = new URLSearchParams(location.search).get("demo") === "1";
+      if (IS_DEMO) document.getElementById("gsPaletteDemoBar").hidden = false;
+
       // 1. Oyun değiştirici barını doldur (Ana oyunlar + DLC + Edition test erişimi)
       const allGames = await GameShelfService.getAllGames();
       const switcherEl = document.getElementById("gameSwitcherList");
       switcherEl.innerHTML = allGames.slice(0, 14).map((g) => {
         const badge = g.entryType === "dlc" ? " (DLC)" : g.entryType === "edition" ? " (Edition)" : "";
         return `
-          <a href="details.html?id=${g.id}" class="text-decoration-none gs-switch-pill ${g.id === currentGameId ? "active" : ""}">
+          <a href="details.html?id=${g.id}${IS_DEMO ? "&demo=1" : ""}" class="text-decoration-none gs-switch-pill ${g.id === currentGameId ? "active" : ""}">
             ${escapeHtml(g.title)}${badge}
           </a>
         `;
@@ -1189,6 +1241,7 @@
           item.readTime
         ].filter(Boolean).join(" • ");
         document.getElementById("articleModalImg").src = item.image;
+        document.getElementById("articleModalImg").alt = item.title || "Haber görseli";
         document.getElementById("articleModalBody").textContent =
           `${escapeHtml(item.excerpt)} Bu içerik GameShelf topluluk ve editör arşivi kapsamında oyunun mekanikleri, dünya tasarımı ve oyuncu deneyimi üzerine detaylı notlar sunmaktadır.`;
         articleOverlay.classList.add("active");

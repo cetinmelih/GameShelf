@@ -22,6 +22,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 </head>
 <body class="gs-body">
+  <a class="gs-skip-link" href="#gsMainContent">Ana içeriğe geç</a>
 
   <!-- Üst Navigasyon (details.html ile Birebir Uyumlu) -->
     <!-- Üst Navigasyon -->
@@ -238,7 +239,7 @@
   </header>
 
   <!-- ANA İÇERİK -->
-  <main class="container py-4">
+  <main id="gsMainContent" tabindex="-1" class="container py-4">
 
     <!-- ====================================================================
          1. SEKME: PROFİL ÖZETİ (OVERVIEW)
@@ -420,7 +421,7 @@
 
   <!-- Hızlı Düzenleme Modalı (Kapak Üzerindeki Kalem İkonundan Açılır) -->
   <div class="gs-journal-backdrop" id="quickEditBackdrop"></div>
-  <section class="gs-journal-overlay" id="quickEditOverlay" aria-hidden="true" style="max-width: 460px;">
+  <section class="gs-journal-overlay" id="quickEditOverlay" aria-hidden="true" style="max-width: 460px;" role="dialog" aria-modal="true" aria-label="Ayrıntı penceresi">
     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary border-opacity-25">
       <h2 class="gs-section-title mb-0" id="quickEditGameTitle">Günlük Kaydını Düzenle</h2>
       <button type="button" class="btn btn-sm gs-btn-outline" id="closeQuickEditBtn">
@@ -468,18 +469,55 @@
   </section>
 
   <!-- Alt Bilgi -->
-  <footer class="border-top border-secondary border-opacity-10 py-4 mt-5">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary">
-      <div>© 2026 <strong class="text-white">GameShelf</strong> — Kişisel Oyun Günlüğü ve Topluluk Platformu</div>
-      <div class="d-flex gap-3">
-        <a href="index.html" class="text-secondary text-decoration-none">Ana Sayfa</a>
-        <a href="browse.html" class="text-secondary text-decoration-none">Oyun Kataloğu</a>
-        <a href="details.html?id=1" class="text-secondary text-decoration-none">Oyun Detayı</a>
+  <footer class="border-top border-secondary border-opacity-15 py-4 mt-5" style="background: rgba(11, 13, 18, 0.72);">
+    <div class="container">
+      <div class="row g-4 small">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 text-white fw-bold mb-2">
+            <img src="assets/images/logo.png" alt="GameShelf" style="height: 26px;" />
+            <span>GameShelf</span>
+          </div>
+          <p class="text-secondary mb-2" style="line-height: 1.6;">
+            Kişisel oyun günlüğü, koleksiyon rafı ve topluluk inceleme platformu. TBL303 Web Tasarımı Dersi kapsamında geliştirilmiştir.
+          </p>
+          <div class="text-secondary">
+            <strong class="text-light">Tasarımcı:</strong> Melih Çetin • Bilişim Sistemleri Mühendisliği (Kocaeli Üniversitesi)
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="fw-semibold text-white mb-2">Adres &amp; İletişim</div>
+          <div class="text-secondary mb-1"><i class="fa fa-map-marker-alt me-2 text-secondary"></i>Kabaoğlu Mah. Baki Komsuoğlu Cad. No:515, Umuttepe / İzmit, Kocaeli</div>
+          <div class="text-secondary mb-1"><i class="fa fa-envelope me-2 text-secondary"></i>iletisim@gameshelf.tr • musteri.iliskileri@gameshelf.tr</div>
+          <div class="text-secondary mb-1"><i class="fa fa-phone me-2 text-secondary"></i><a href="tel:+902620000000" class="text-secondary text-decoration-none">0262 000 00 00</a></div>
+          <div class="text-secondary"><i class="fa fa-globe me-2 text-secondary"></i>https://gameshelf.tr</div>
+        </div>
+        <div class="col-lg-4">
+          <div class="fw-semibold text-white mb-2">Hızlı Bağlantılar &amp; Sosyal</div>
+          <div class="d-flex flex-wrap gap-3 mb-2">
+            <a href="index.html" class="text-secondary text-decoration-none">Ana Sayfa</a>
+            <a href="browse.html" class="text-secondary text-decoration-none">Ürünlerimiz</a>
+            <a href="announcements.html" class="text-secondary text-decoration-none">Duyurular</a>
+            <a href="about.html" class="text-secondary text-decoration-none">Hakkımızda</a>
+            <a href="contact.html" class="text-secondary text-decoration-none">İletişim</a>
+            <a href="admin.html" class="text-secondary text-decoration-none">Admin Paneli</a>
+          </div>
+          <div class="d-flex gap-3 fs-6">
+            <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam" aria-label="Steam"><i class="fab fa-steam"></i></a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="text-secondary" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="text-secondary" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="text-secondary" title="X / Twitter" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary border-opacity-15 my-3" />
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary">
+        <div>© 2026 <strong class="text-white">GameShelf</strong> — Tüm hakları saklıdır.</div>
+        <div>Kocaeli Üniversitesi • TBL303 Web Tasarımı</div>
       </div>
     </div>
   </footer>
 
-  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="js/services/gameShelfService.js"></script>
   <script src="js/utils/globalSearch.js"></script>
   <script>
@@ -631,7 +669,7 @@
           .map(
             (item) => `
             <a href="details.html?id=${item.game.id}" class="gs-fav-poster-card" title="${escapeHtml(item.game.title)}">
-              <img src="${escapeHtml(item.game.coverImage)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(item.game.fallbackCover || item.game.coverImage)}" alt="${escapeHtml(item.game.title)}" />
+              <img loading="lazy" decoding="async" src="${escapeHtml(item.game.coverImage)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(item.game.fallbackCover || item.game.coverImage)}" alt="${escapeHtml(item.game.title)}" />
             </a>
           `
           )
@@ -661,7 +699,7 @@
             return `
               <a href="details.html?id=${item.game.id}" class="gs-recent-poster-item" title="${escapeHtml(item.game.title)}">
                 <div class="gs-recent-poster-frame">
-                  <img src="${escapeHtml(item.game.coverImage)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(item.game.fallbackCover || item.game.coverImage)}" alt="${escapeHtml(item.game.title)}" />
+                  <img loading="lazy" decoding="async" src="${escapeHtml(item.game.coverImage)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(item.game.fallbackCover || item.game.coverImage)}" alt="${escapeHtml(item.game.title)}" />
                 </div>
                 <div class="gs-recent-poster-foot">
                   <span>${escapeHtml(String(leftInfo))}</span>
@@ -754,7 +792,7 @@
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                   <div class="d-flex align-items-center gap-3">
                     <a href="${gameLink}">
-                      <img src="${gameCover}" alt="${escapeHtml(gameTitle)}" style="width:46px; height:62px; object-fit:cover; border-radius:8px;" />
+                      <img loading="lazy" decoding="async" src="${gameCover}" alt="${escapeHtml(gameTitle)}" style="width:46px; height:62px; object-fit:cover; border-radius:8px;" />
                     </a>
                     <div>
                       <a href="${gameLink}" class="fw-semibold text-white text-decoration-none" style="font-size:0.95rem;">${escapeHtml(gameTitle)}</a>
@@ -808,7 +846,7 @@
               <div class="d-flex align-items-center justify-content-between gap-3 p-2 rounded-3" style="background: var(--gs-surface-elevated); border: 1px solid var(--gs-border);">
                 <div class="d-flex align-items-center gap-3 min-w-0">
                   <a href="details.html?id=${pt.game.id}">
-                    <img src="${escapeHtml(pt.game.coverImage)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(pt.game.fallbackCover || pt.game.coverImage)}" alt="${escapeHtml(pt.game.title)}" style="width:40px; height:54px; object-fit:cover; border-radius:7px;" />
+                    <img loading="lazy" decoding="async" src="${escapeHtml(pt.game.coverImage)}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" data-fb="${escapeHtml(pt.game.fallbackCover || pt.game.coverImage)}" alt="${escapeHtml(pt.game.title)}" style="width:40px; height:54px; object-fit:cover; border-radius:7px;" />
                   </a>
                   <div class="min-w-0">
                     <a href="details.html?id=${pt.game.id}" class="fw-semibold text-white text-decoration-none d-block text-truncate" style="font-size:0.9rem;">${escapeHtml(pt.game.title)}</a>
