@@ -1906,7 +1906,7 @@ body.gs-body {
   border-radius: 999px;
   padding: 0.36rem 0.42rem 0.36rem 1.05rem;
   width: 100%;
-  max-width: 520px;
+  max-width: 560px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -2368,7 +2368,7 @@ body.gs-body {
 .gs-search-autocomplete-wrap {
   position: relative;
   width: 100%;
-  max-width: 540px;
+  max-width: 560px;
 }
 
 .gs-search-suggestions {
@@ -3025,3 +3025,135 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .gs-hc-stats { display: flex; gap: .9rem; font-size: .72rem; color: #cbd5e1; margin-bottom: .5rem; }
 .gs-hc-stats i { color: var(--gs-accent); margin-right: .25rem; }
 .gs-hc-tag--theme { border-style: dashed; }
+
+/* Kayıt Ol / Giriş Yap Modal & Navbar Arayüzü */
+.gs-auth-modal-content {
+  background: linear-gradient(165deg, #131824 0%, #0c1018 100%);
+  border: 1px solid rgba(79, 209, 255, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+  color: #f1f5f9;
+}
+.gs-auth-badge-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(79, 209, 255, 0.14);
+  border: 1px solid rgba(79, 209, 255, 0.35);
+  color: #4fd1ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+.gs-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.gs-auth-tab {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+.gs-auth-tab.active {
+  background: #4fd1ff;
+  color: #071019;
+}
+.gs-auth-input-icon {
+  background: #0f141f;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #94a3b8;
+}
+.gs-auth-input {
+  background-color: #0b0f18 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #f8fafc !important;
+}
+.gs-auth-input:focus {
+  border-color: #4fd1ff !important;
+  box-shadow: 0 0 0 0.15rem rgba(79, 209, 255, 0.2) !important;
+}
+.gs-pass-strength {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.gs-pass-strength-bar {
+  height: 100%;
+  width: 0%;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+
+/* ===== Kapsamlı Responsive Düzenlemeler (Mobil, Tablet & Masaüstü) ===== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .gs-navbar .nav-link {
+    font-size: 0.84rem;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+  .gs-nav-search-wrap {
+    flex: 1 1 175px;
+    max-width: 215px;
+    margin: 0 0.45rem;
+  }
+  .gs-brand-title {
+    font-size: 1.28rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gs-home-minimal-header {
+    padding-top: 1.75rem;
+    padding-bottom: 1.25rem;
+  }
+  .gs-home-hero-title {
+    font-size: clamp(1.45rem, 6vw, 2rem);
+  }
+  .gs-home-search-bar {
+    padding: 0.3rem 0.36rem 0.3rem 0.85rem;
+  }
+  .gs-home-search-bar input {
+    font-size: 0.86rem;
+  }
+  .gs-search-suggestions {
+    max-height: 62vh;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .gs-journal-overlay {
+    width: 95vw;
+    max-height: 90vh;
+    padding: 1.05rem 0.95rem;
+    border-radius: 16px;
+  }
+  .gs-overlay-pane {
+    padding: 0.85rem;
+  }
+  .gs-nav-search-suggestions {
+    min-width: 0;
+    width: 100%;
+  }
+  .gs-catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+}

@@ -18,6 +18,7 @@ const GameShelfService = (() => {
     RAWG_API_KEY: "gs_v2_rawg_api_key",
     ANNOUNCEMENTS: "gs_v29_announcements",
     DELETED_SEED_REVIEWS: "gs_v1_deleted_seed_reviews",
+    BANNED_USERS: "gs_v1_banned_users",
     API_PROXY: "gs_api_proxy"
   };
 
@@ -63,6 +64,186 @@ const GameShelfService = (() => {
 
   function getDeletedSeedReviewIds() {
     return new Set(readStore(STORAGE_KEYS.DELETED_SEED_REVIEWS, []).map(String));
+  }
+
+  function normalizeIdentity(val) {
+    return String(val || "").trim().toLowerCase().replace(/^@/, "");
+  }
+
+  function getBannedAccounts() {
+    const list = readStore(STORAGE_KEYS.BANNED_USERS, []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function isAccountBanned(query) {
+    if (!query) return null;
+    const banned = getBannedAccounts();
+    const candidates = new Set();
+    if (typeof query === "string") {
+      candidates.add(normalizeIdentity(query));
+    } else if (typeof query === "object") {
+      if (query.username) candidates.add(normalizeIdentity(query.username));
+      if (query.displayName) candidates.add(normalizeIdentity(query.displayName));
+      if (query.authorName) candidates.add(normalizeIdentity(query.authorName));
+      if (query.email) candidates.add(normalizeIdentity(query.email));
+      if (query.userId !== undefined && query.userId !== null) candidates.add("uid:" + String(query.userId));
+    }
+    candidates.delete("");
+    if (!candidates.size) return null;
+
+    return banned.find((b) => {
+      const keys = [
+        normalizeIdentity(b.username),
+        normalizeIdentity(b.displayName),
+        normalizeIdentity(b.email),
+        b.userId !== undefined && b.userId !== null ? "uid:" + String(b.userId) : ""
+      ].filter(Boolean);
+      return keys.some((k) => candidates.has(k));
+    }) || null;
+  }
+
+  function banAccount({ username, displayName, email, userId, reason } = {}) {
+    const rawIdent = String(username || email || displayName || "").trim();
+    const norm = normalizeIdentity(rawIdent);
+    if (!norm && (userId === undefined || userId === null)) {
+      return { ok: false, error: "Geçerli bir kullanıcı adı veya e-posta girin." };
+    }
+    if (norm === "admin" || norm === "admin@gameshelf.io") {
+      return { ok: false, error: "Sistem yöneticisi (admin) hesabı banlanamaz." };
+    }
+
+    const list = getBannedAccounts();
+    const existing = isAccountBanned({ username, displayName, email, userId });
+    if (existing) {
+      return { ok: false, error: "Bu hesap zaten banlı durumda." };
+    }
+
+    const cleanUsername = norm.includes("@") ? norm.split("@")[0] : (norm || `user_${userId}`);
+    const entry = {
+      id: "ban_" + Date.now(),
+      username: cleanUsername,
+      displayName: String(displayName || cleanUsername).trim(),
+      email: String(email || (norm.includes("@") ? norm : `${cleanUsername}@gameshelf.io`)).trim(),
+      userId: userId !== undefined && userId !== null ? userId : null,
+      reason: String(reason || "Topluluk kuralları ihlali / Uygunsuz içerik").trim(),
+      bannedAt: new Date().toISOString().slice(0, 10)
+    };
+    list.unshift(entry);
+    writeStore(STORAGE_KEYS.BANNED_USERS, list);
+    return { ok: true, entry };
+  }
+
+  function unbanAccount(banIdOrIdentity) {
+    const target = String(banIdOrIdentity || "").trim();
+    const norm = normalizeIdentity(target);
+    const list = getBannedAccounts().filter((b) => {
+      if (String(b.id) === target) return false;
+      if (norm && (normalizeIdentity(b.username) === norm || normalizeIdentity(b.email) === norm || normalizeIdentity(b.displayName) === norm)) {
+        return false;
+      }
+      return true;
+    });
+    writeStore(STORAGE_KEYS.BANNED_USERS, list);
+    return true;
+  }
+
+  async function adminDeleteReview(reviewId) {
+    const seed = await loadSeed();
+    const rid = String(reviewId);
+    const reviews = readStore(STORAGE_KEYS.REVIEWS, []).filter((r) => String(r.id) !== rid);
+    writeStore(STORAGE_KEYS.REVIEWS, reviews);
+
+    const seedMatch = seed.reviews.find((r) => String(r.id) === rid);
+    if (seedMatch) {
+      const deleted = readStore(STORAGE_KEYS.DELETED_SEED_REVIEWS, []);
+      if (!deleted.map(String).includes(String(seedMatch.id))) {
+        deleted.push(seedMatch.id);
+        writeStore(STORAGE_KEYS.DELETED_SEED_REVIEWS, deleted);
+      }
+    }
+    return true;
+  }
+
+  async function getAllModerationAccounts() {
+    const seed = await loadSeed();
+    const catalog = await getCatalogData({ skipLiveFetch: true });
+    const allRevs = catalog.reviews || [];
+    const banned = getBannedAccounts();
+
+    const map = new Map();
+
+    function upsert(acc) {
+      const key = normalizeIdentity(acc.username || acc.displayName || acc.email || `uid_${acc.userId}`);
+      if (!key || key === "admin") return;
+      const prev = map.get(key) || {
+        username: acc.username || key,
+        displayName: acc.displayName || acc.username || key,
+        email: acc.email || `${key}@gameshelf.io`,
+        userId: acc.userId ?? null,
+        reviewCount: 0,
+        role: "user"
+      };
+      if (acc.userId !== undefined && acc.userId !== null) prev.userId = acc.userId;
+      if (acc.displayName) prev.displayName = acc.displayName;
+      if (acc.email) prev.email = acc.email;
+      prev.reviewCount += Number(acc.reviewDelta || 0);
+      map.set(key, prev);
+    }
+
+    // Default presentation user account
+    upsert({
+      username: "user",
+      displayName: "user",
+      email: "user@gameshelf.io",
+      userId: seed.currentUser ? seed.currentUser.id : 1
+    });
+
+    // Active demo session user if not admin
+    try {
+      const rawSession = localStorage.getItem("gs_demo_user");
+      if (rawSession) {
+        const sUser = JSON.parse(rawSession);
+        if (sUser && normalizeIdentity(sUser.username) !== "admin") {
+          upsert({
+            username: sUser.username,
+            displayName: sUser.displayName || sUser.username,
+            email: sUser.email
+          });
+        }
+      }
+    } catch (_) {}
+
+    // All review authors
+    for (const r of allRevs) {
+      const uname = r.userId === (seed.currentUser && seed.currentUser.id)
+        ? "user"
+        : normalizeIdentity(r.authorName).replace(/\s+/g, "_");
+      upsert({
+        username: uname,
+        displayName: r.authorName || uname,
+        userId: r.userId,
+        reviewDelta: 1
+      });
+    }
+
+    // Any manually banned accounts not yet in map
+    for (const b of banned) {
+      upsert({
+        username: b.username,
+        displayName: b.displayName,
+        email: b.email,
+        userId: b.userId
+      });
+    }
+
+    return Array.from(map.values()).map((acc) => {
+      const banRecord = isAccountBanned(acc);
+      return {
+        ...acc,
+        isBanned: Boolean(banRecord),
+        banRecord
+      };
+    });
   }
 
   let seedCache = null;
@@ -1034,7 +1215,9 @@ const GameShelfService = (() => {
       ...filteredSeedReviews
     ];
 
-    const all = combinedRaw.map((rev) => {
+    const all = combinedRaw
+      .filter((rev) => !isAccountBanned({ userId: rev.userId, authorName: rev.authorName }))
+      .map((rev) => {
       const vote = userVotes[rev.id] || null;
       return {
         ...rev,
@@ -1136,7 +1319,18 @@ const GameShelfService = (() => {
   async function getUserProfileData() {
     const seed = await loadSeed();
     const allGames = getMergedGamesList(seed);
-    const user = seed.currentUser;
+    let demoAuth = null;
+    try {
+      const rawAuth = localStorage.getItem("gs_demo_user");
+      if (rawAuth) demoAuth = JSON.parse(rawAuth);
+    } catch (_) {}
+    const user = demoAuth && demoAuth.username
+      ? {
+          ...seed.currentUser,
+          displayName: demoAuth.displayName || demoAuth.username,
+          username: String(demoAuth.username).replace(/^@/, "")
+        }
+      : seed.currentUser;
     const collections = readStore(STORAGE_KEYS.COLLECTIONS, []).filter((c) => c.userId === user.id);
     const allPlaythroughs = readStore(STORAGE_KEYS.PLAYTHROUGHS, []);
     const userRatings = readStore(STORAGE_KEYS.RATINGS, []).filter((r) => r.userId === user.id);
@@ -1357,6 +1551,7 @@ const GameShelfService = (() => {
         !(r.userId === seed.currentUser.id && ownGameIdsWithCustom.has(Number(r.gameId)))
     );
     const allReviews = [...userReviews, ...filteredSeedCatReviews]
+      .filter((rev) => !isAccountBanned({ userId: rev.userId, authorName: rev.authorName }))
       .map((rev) => {
         const game = mergedGames.find((g) => g.id === rev.gameId) || null;
         const vote = userVotes[rev.id] || null;
@@ -1398,6 +1593,12 @@ const GameShelfService = (() => {
     getCatalogData,
     createAnnouncement,
     deleteAnnouncement,
+    adminDeleteReview,
+    getBannedAccounts,
+    isAccountBanned,
+    banAccount,
+    unbanAccount,
+    getAllModerationAccounts,
     searchLiveGames,
     getRawgApiKey,
     setRawgApiKey,

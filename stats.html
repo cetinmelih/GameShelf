@@ -224,13 +224,11 @@
       <div class="collapse navbar-collapse" id="gsMainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
-          <li class="nav-item"><a class="nav-link" href="browse.html">Ürünlerimiz</a></li>
+          <li class="nav-item"><a class="nav-link" href="browse.html">Oyun Kataloğu</a></li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle active" href="stats.html">Birimlerimiz</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="stats.html"><i class="fa fa-chart-bar"></i> Sayılarla GameShelf</a></li>
               <li><a class="dropdown-item" href="profile.html?tab=overview"><i class="fa fa-user"></i> Kişisel Günlük &amp; İstatistikler</a></li>
-              <li><a class="dropdown-item" href="streams.html"><i class="fa fa-video"></i> Canlı Yayın &amp; Akış Birimi</a></li>
               <li><a class="dropdown-item" href="announcements.html"><i class="fa fa-bullhorn"></i> Duyuru &amp; Arşiv Birimi</a></li>
             </ul>
           </li>
@@ -240,11 +238,21 @@
               <li><a class="dropdown-item" href="about.html"><i class="fa fa-building"></i> Hakkımızda</a></li>
               <li><a class="dropdown-item" href="mission-vision.html"><i class="fa fa-bullseye"></i> Misyon &amp; Vizyon</a></li>
               <li><a class="dropdown-item" href="announcements.html"><i class="fa fa-bullhorn"></i> Tüm Duyurular</a></li>
+              <li><a class="dropdown-item" href="stats.html"><i class="fa fa-chart-bar"></i> Sayılarla GameShelf</a></li>
             </ul>
           </li>
           <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
-          <li class="nav-item ms-lg-1">
-            <a class="btn btn-sm gs-btn-outline" href="admin.html"><i class="fa fa-sliders me-1"></i> Admin Paneli</a>
+          <li class="nav-item ms-lg-1 d-none" data-admin-only="true"><a data-admin-only="true" class="btn btn-sm gs-btn-outline d-none" href="admin.html"><i class="fa fa-sliders me-1"></i> Admin Paneli</a>
+          </li>
+          <li class="nav-item ms-lg-1 mt-2 mt-lg-0" id="gsNavAuthSlot">
+            <div class="d-inline-flex align-items-center gap-1 flex-wrap">
+              <button type="button" class="btn btn-sm gs-btn-outline rounded-pill px-2.5" data-open-auth="login">
+                <i class="fa fa-sign-in-alt me-1"></i>Giriş Yap
+              </button>
+              <button type="button" class="btn btn-sm gs-btn-primary rounded-pill px-2.5" data-open-auth="register">
+                <i class="fa fa-user-plus me-1"></i>Kayıt Ol
+              </button>
+            </div>
           </li>
           <li class="nav-item dropdown ms-lg-2 mt-2 mt-lg-0">
             <button type="button" class="btn btn-sm dropdown-toggle gs-lang-switcher-btn" id="gsLangDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false">
@@ -650,11 +658,11 @@
           <div class="fw-semibold text-white mb-2">Hızlı Bağlantılar &amp; Sosyal</div>
           <div class="d-flex flex-wrap gap-3 mb-2">
             <a href="index.html" class="text-secondary text-decoration-none">Ana Sayfa</a>
-            <a href="browse.html" class="text-secondary text-decoration-none">Ürünlerimiz</a>
+            <a href="browse.html" class="text-secondary text-decoration-none">Oyun Kataloğu</a>
             <a href="announcements.html" class="text-secondary text-decoration-none">Duyurular</a>
             <a href="about.html" class="text-secondary text-decoration-none">Hakkımızda</a>
             <a href="contact.html" class="text-secondary text-decoration-none">İletişim</a>
-            <a href="admin.html" class="text-secondary text-decoration-none">Admin Paneli</a>
+            <a data-admin-only="true" href="admin.html" class="text-secondary text-decoration-none d-none">Admin Paneli</a>
           </div>
           <div class="d-flex gap-3 fs-6">
             <a href="https://store.steampowered.com" target="_blank" rel="noopener" class="text-secondary" title="Steam" aria-label="Steam"><i class="fab fa-steam"></i></a>
@@ -675,6 +683,7 @@
   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="js/services/gameShelfService.js"></script>
   <script src="js/utils/globalSearch.js"></script>
+  <script src="js/utils/authModal.js"></script>
   <script src="js/utils/i18n.js"></script>
   <script>
     (async function renderGameShelfStatistics() {
